@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mcp-grants"
+description = "Enables the mcp_grants command without any pre-configured scope."
+commands.allow = ["mcp_grants"]
+
+[[permission]]
+identifier = "deny-mcp-grants"
+description = "Denies the mcp_grants command without any pre-configured scope."
+commands.deny = ["mcp_grants"]

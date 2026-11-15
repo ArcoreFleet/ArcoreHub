@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-pending-profile"
+description = "Enables the pending_profile command without any pre-configured scope."
+commands.allow = ["pending_profile"]
+
+[[permission]]
+identifier = "deny-pending-profile"
+description = "Denies the pending_profile command without any pre-configured scope."
+commands.deny = ["pending_profile"]

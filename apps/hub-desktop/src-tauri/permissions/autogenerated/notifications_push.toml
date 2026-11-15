@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-notifications-push"
+description = "Enables the notifications_push command without any pre-configured scope."
+commands.allow = ["notifications_push"]
+
+[[permission]]
+identifier = "deny-notifications-push"
+description = "Denies the notifications_push command without any pre-configured scope."
+commands.deny = ["notifications_push"]

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "recovery",
+  "description": "Recovery secrets are available only in the trusted Hub settings window.",
+  "windows": ["main"],
+  "permissions": ["allow-protection-request", "allow-save-recovery-key"]
+}

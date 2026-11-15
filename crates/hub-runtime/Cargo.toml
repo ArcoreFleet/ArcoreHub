@@ -1,0 +1,52 @@
+﻿[package]
+name = "arcore-hub-runtime"
+version = "0.1.0"
+description = "ArcoreHub internal per-user runtime and its client library"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "arcore_hub_runtime"
+path = "src/lib.rs"
+
+[[bin]]
+name = "arcore-hub-runtime"
+path = "src/main.rs"
+
+[[bin]]
+name = "arcore-runtime-probe"
+path = "src/bin/probe.rs"
+
+[[bin]]
+name = "arcore-hub-mcp"
+path = "src/bin/mcp.rs"
+
+[dependencies]
+arcore-protocol.workspace = true
+arcore-ipc.workspace = true
+arcore-windows-platform.workspace = true
+arcore-policy.workspace = true
+arcore-storage.workspace = true
+arcore-jobs.workspace = true
+base64.workspace = true
+getrandom.workspace = true
+rusqlite.workspace = true
+arcore-trust = { path = "../trust" }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12", "logging"] }
+x509-parser = "0.18"
+sha2 = "0.10"
+tempfile = "3"
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "time", "sync", "io-util", "io-std", "process"] }
+
+[dev-dependencies]
+sha2 = "0.10"
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring"] }
+
+[lints]
+workspace = true

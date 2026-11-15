@@ -1,0 +1,7 @@
+# Vendored OpenSSL (via SQLCipher) ships objects without PDBs; MSVC warns LNK4099 for
+# each one. The warning is harmless, so ignore exactly that linker message.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=/ignore:4099"]
+
+[target.aarch64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=/ignore:4099"]

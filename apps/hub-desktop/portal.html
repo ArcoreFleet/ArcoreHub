@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ArcoreHub portal</title>
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="/src/portal.css" />
+  </head>
+  <body class="portal">
+    <header class="portal-head">
+      <input id="search" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off" spellcheck="false" />
+      <kbd id="shortcut" title="Opens this portal from anywhere">Ctrl+Alt+Space</kbd>
+    </header>
+    <nav class="tabs" role="tablist" aria-label="Portal">
+      <button type="button" role="tab" id="tab-apps-btn" aria-selected="true" aria-controls="tab-apps">Apps</button>
+      <button type="button" role="tab" id="tab-agents-btn" aria-selected="false" aria-controls="tab-agents">Agents <span id="agent-badge" class="count" hidden></span></button>
+    </nav>
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <div id="tab-apps" class="tab" role="tabpanel" aria-labelledby="tab-apps-btn">
+    <section aria-labelledby="apps-heading">
+      <h2 id="apps-heading">Apps</h2>
+      <ul id="apps" class="apps" role="listbox" aria-multiselectable="true" aria-labelledby="apps-heading"></ul>
+    </section>
+    <div class="actions">
+      <button type="button" id="open-selected" class="primary" disabled>Open selected</button>
+      <input id="group-name" maxlength="40" placeholder="Group name" aria-label="Group name" />
+      <button type="button" id="save-group" disabled>Save as group</button>
+    </div>
+    <section aria-labelledby="groups-heading">
+      <h2 id="groups-heading">Groups</h2>
+      <ul id="groups" class="groups"></ul>
+    </section>
+    <footer class="hint">Enter opens · Space selects · Esc hides</footer>
+    </div>
+    <div id="tab-agents" class="tab" role="tabpanel" aria-labelledby="tab-agents-btn" hidden>
+      <section aria-labelledby="requests-heading">
+        <h2 id="requests-heading">Waiting for you</h2>
+        <ul id="requests" class="requests"></ul>
+      </section>
+      <section aria-labelledby="activity-heading" class="grow">
+        <h2 id="activity-heading">Activity</h2>
+        <ul id="activity" class="activity"></ul>
+      </section>
+      <section aria-labelledby="grants-heading">
+        <h2 id="grants-heading">Remembered decisions</h2>
+        <ul id="grants" class="grants"></ul>
+      </section>
+      <details id="setup" class="setup">
+        <summary>Connect an MCP client</summary>
+        <p>Register ArcoreHub as a stdio MCP server. It opens no network port.</p>
+        <label>Claude Code <button type="button" class="small" data-copy="claude">Copy</button></label>
+        <code id="setup-claude"></code>
+        <label>Claude Desktop and other clients (JSON) <button type="button" class="small" data-copy="config">Copy</button></label>
+        <pre id="setup-config"></pre>
+      </details>
+    </div>
+    <script type="module" src="/src/portal.ts"></script>
+    <script type="module" src="/src/agents.ts"></script>
+  </body>
+</html>

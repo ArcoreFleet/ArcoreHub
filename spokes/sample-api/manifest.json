@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "app_id": "com.arcore.sample-api",
+  "publisher": "Arcore (development fixture)",
+  "display": {
+    "name": "Sample Tasks",
+    "description": "A task list served by the spoke's own native backend, reached through /api."
+  },
+  "version": "0.1.0",
+  "package_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "compatibility": { "min_hub_version": "0.1.0", "protocol": { "min": 1, "max": 1 } },
+  "capabilities": { "required": ["native.service", "mcp.expose"], "optional": [] },
+  "storage": { "adapter": "none", "schema_version": 0 },
+  "service": { "executable": "sample-api-service.exe", "routes": ["/api/"] },
+  "mcp": {
+    "tools": [
+      {
+        "name": "list_tasks",
+        "description": "List the tasks in Sample Tasks.",
+        "input_schema": { "type": "object", "properties": {}, "additionalProperties": false },
+        "effect": "read"
+      },
+      {
+        "name": "add_task",
+        "description": "Add a task to Sample Tasks.",
+        "input_schema": {
+          "type": "object",
+          "properties": { "title": { "type": "string", "minLength": 1, "maxLength": 200 } },
+          "required": ["title"],
+          "additionalProperties": false
+        },
+        "effect": "write",
+        "reversible": "undo"
+      },
+      {
+        "name": "mark_all_done",
+        "description": "Mark every task in Sample Tasks as done.",
+        "input_schema": { "type": "object", "properties": {}, "additionalProperties": false },
+        "effect": "write",
+        "reversible": "snapshot"
+      },
+      {
+        "name": "clear_done",
+        "description": "Permanently delete finished tasks from Sample Tasks.",
+        "input_schema": { "type": "object", "properties": {}, "additionalProperties": false },
+        "effect": "write",
+        "reversible": "none"
+      }
+    ]
+  },
+  "migration": { "rollback": "compatible", "min_readable_schema": 0 }
+}

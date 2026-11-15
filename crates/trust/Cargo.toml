@@ -1,0 +1,21 @@
+[package]
+name = "arcore-trust"
+version = "0.1.0"
+description = "ArcoreHub authority trust: signed authority configuration, delegations, and .arcoreprofile verification"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+base64.workspace = true
+ed25519-dalek = { version = "2.2", features = ["std", "zeroize"] }
+getrandom.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true
+zeroize = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,49 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/protocol",
+    "crates/policy",
+    "crates/ipc",
+    "crates/windows-platform",
+    "crates/storage",
+    "crates/jobs",
+    "crates/hub-runtime",
+    "crates/spoke-service",
+    "crates/trust",
+    "crates/trust-cli",
+    "spokes/sample-api/service",
+    "apps/hub-desktop/src-tauri",
+]
+exclude = ["spikes"]
+
+[workspace.package]
+edition = "2024"
+license = "Elastic-2.0"
+publish = false
+rust-version = "1.99"
+
+[workspace.dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+uuid = { version = "1.10", features = ["v4", "serde"] }
+semver = { version = "1.0", features = ["serde"] }
+url = "2.5"
+tokio = { version = "1.54", default-features = false }
+windows-sys = "0.61"
+rusqlite = { version = "0.37", features = ["bundled-sqlcipher-vendored-openssl", "hooks", "limits"] }
+getrandom = "0.3"
+base64 = "0.22"
+arcore-protocol = { path = "crates/protocol" }
+arcore-policy = { path = "crates/policy" }
+arcore-ipc = { path = "crates/ipc" }
+arcore-windows-platform = { path = "crates/windows-platform" }
+arcore-storage = { path = "crates/storage" }
+arcore-jobs = { path = "crates/jobs" }
+arcore-spoke-service = { path = "crates/spoke-service" }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"

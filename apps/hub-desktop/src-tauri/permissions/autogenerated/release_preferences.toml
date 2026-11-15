@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-release-preferences"
+description = "Enables the release_preferences command without any pre-configured scope."
+commands.allow = ["release_preferences"]
+
+[[permission]]
+identifier = "deny-release-preferences"
+description = "Denies the release_preferences command without any pre-configured scope."
+commands.deny = ["release_preferences"]

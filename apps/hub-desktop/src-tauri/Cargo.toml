@@ -1,0 +1,38 @@
+[package]
+name = "arcore-hub"
+version = "0.1.0"
+description = "ArcoreHub desktop interface"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "ArcoreHub"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+arcore-hub-runtime = { path = "../../../crates/hub-runtime" }
+arcore-windows-platform.workspace = true
+arcore-protocol.workspace = true
+arcore-ipc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+log = "0.4"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+arcore-storage.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+
+[lints]
+workspace = true
+
+[features]
+# Serve the embedded frontend (dist/) instead of the Vite dev server. `tauri build`
+# enables this automatically; enable it manually for plain `cargo build` runs.
+custom-protocol = ["tauri/custom-protocol"]

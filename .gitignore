@@ -1,0 +1,46 @@
+# Credentials, keys and secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.snk
+*.jks
+secrets/
+**/secrets/*.yaml
+kubeconfig*
+*.kubeconfig
+
+# Runtime data, downloaded packages, local databases
+Arcore/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.log
+logs/
+
+# Rust
+target/
+**/*.rs.bk
+
+# Node / Tauri frontend
+node_modules/
+dist/
+.vite/
+**/src-tauri/target/
+**/src-tauri/gen/
+
+# Test output
+test-results/
+coverage/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

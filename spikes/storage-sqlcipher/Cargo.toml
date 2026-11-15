@@ -1,0 +1,12 @@
+[package]
+name = "spike-storage-sqlcipher"
+version = "0.0.0"
+edition = "2024"
+publish = false
+license = "Elastic-2.0"
+description = "DEC-04 spike: prove SQLCipher builds on Windows MSVC and supports the storage controls ArcoreHub needs"
+
+[dependencies]
+rusqlite = { version = "0.37", features = ["bundled-sqlcipher-vendored-openssl", "backup", "hooks"] }
+
+[workspace]

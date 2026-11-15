@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Tasks</title>
+    <script src="/__arcore/sdk.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <label class="theme-picker">Appearance <select id="app-theme" aria-label="App theme"><option value="hub">Follow Hub</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <h1>Sample Tasks</h1>
+      <p class="hint">Served by this spoke's own backend program through <code>/api</code>. No cookies, ports or tokens: the Hub routes the request.</p>
+      <form id="add" autocomplete="off">
+        <label for="title">New task</label>
+        <div class="actions">
+          <input id="title" required maxlength="200" />
+          <button type="submit">Add</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="tasks" aria-label="Tasks"></ul>
+      <p id="backend" class="hint"></p>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

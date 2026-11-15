@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Notes</title>
+    <script src="/__arcore/sdk.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <label class="theme-picker">Appearance <select id="app-theme" aria-label="App theme"><option value="hub">Follow Hub</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <h1>Sample Notes</h1>
+      <form id="editor" autocomplete="off">
+        <input type="hidden" id="note-id" />
+        <label for="title">Title</label>
+        <input id="title" required maxlength="200" />
+        <label for="body">Note</label>
+        <textarea id="body" rows="5" maxlength="10000"></textarea>
+        <div class="actions">
+          <button type="submit" id="save">Add note</button>
+          <button type="button" id="cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="notes" aria-label="Notes"></ul>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

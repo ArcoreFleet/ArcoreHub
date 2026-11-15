@@ -1,0 +1,26 @@
+:root { color-scheme: light; font-family: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --bg: #fbfbfc; --surface: #fff; --text: #17181c; --muted: #5d6070; --border: #dfe1e6; --accent: #3157d5; --bad: #b3261e; }
+:root[data-theme="dark"] { color-scheme: dark; --bg: #15161a; --surface: #1e2026; --text: #eceef3; --muted: #a1a5b3; --border: #2e313a; --accent: #8aa4ff; --bad: #ff8a80; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px; }
+h1 { font-size: 20px; margin: 0 0 16px; }
+form { display: grid; gap: 6px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+label { font-size: 13px; color: var(--muted); }
+input, textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); color: inherit; }
+.actions { display: flex; gap: 8px; margin-top: 6px; }
+button { font: inherit; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: inherit; cursor: pointer; }
+button[type="submit"] { background: var(--accent); border-color: var(--accent); color: var(--accent-text, #fff); }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+#status { min-height: 1.2em; font-size: 13px; color: var(--muted); }
+#status.error { color: var(--bad); }
+ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+li { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+li h2 { font-size: 15px; margin: 0 0 6px; }
+li p { margin: 0 0 10px; white-space: pre-wrap; color: var(--muted); }
+li .row { display: flex; gap: 8px; }
+
+:root[data-theme="dark"] { --accent-text: #101a36; }
+.theme-picker { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 12px; }
+select { font: inherit; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; }
+select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

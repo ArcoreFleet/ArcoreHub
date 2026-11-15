@@ -1,0 +1,58 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: apps/hub-desktop/package-lock.json
+
+      # rustup on the runner reads rust-toolchain.toml and installs the pinned version.
+      - name: Rust toolchain
+        run: rustup show active-toolchain
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Frontend build
+        working-directory: apps/hub-desktop
+        run: |
+          npm ci
+          npm run build
+
+      - name: Format
+        run: cargo fmt --all -- --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      # The runtime's service test starts the sample spoke's backend program from
+      # target/debug; `cargo test` alone builds only test copies of binaries.
+      - name: Build fixture service
+        run: cargo build -p sample-api-service
+
+      - name: Test
+        run: cargo test --workspace
+
+      # Strawberry Perl is preinstalled on windows-latest, which the vendored
+      # OpenSSL build behind SQLCipher requires.
+      - name: Storage spike (DEC-04)
+        run: cargo run --release --manifest-path spikes/storage-sqlcipher/Cargo.toml

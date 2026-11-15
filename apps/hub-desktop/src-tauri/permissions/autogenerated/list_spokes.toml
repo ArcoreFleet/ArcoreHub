@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-spokes"
+description = "Enables the list_spokes command without any pre-configured scope."
+commands.allow = ["list_spokes"]
+
+[[permission]]
+identifier = "deny-list-spokes"
+description = "Denies the list_spokes command without any pre-configured scope."
+commands.deny = ["list_spokes"]

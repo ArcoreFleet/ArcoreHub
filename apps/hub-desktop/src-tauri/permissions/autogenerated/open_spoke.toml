@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-spoke"
+description = "Enables the open_spoke command without any pre-configured scope."
+commands.allow = ["open_spoke"]
+
+[[permission]]
+identifier = "deny-open-spoke"
+description = "Denies the open_spoke command without any pre-configured scope."
+commands.deny = ["open_spoke"]

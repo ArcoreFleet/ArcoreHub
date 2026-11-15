@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "app_id": "com.arcore.sample-jobs",
+  "publisher": "Arcore (development fixture)",
+  "display": {
+    "name": "Sample Jobs",
+    "description": "Run a background job that keeps going after you close the Hub window."
+  },
+  "version": "0.1.0",
+  "package_digest": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "compatibility": { "min_hub_version": "0.1.0", "protocol": { "min": 1, "max": 1 } },
+  "capabilities": { "required": ["jobs.submit", "jobs.observe"], "optional": [] },
+  "storage": { "adapter": "none", "schema_version": 0 },
+  "jobs": [
+    { "name": "count-to", "max_concurrency": 1, "max_runtime_secs": 600, "max_memory_mb": 64 }
+  ],
+  "migration": { "rollback": "compatible", "min_readable_schema": 0 }
+}

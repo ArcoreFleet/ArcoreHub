@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-close-spoke"
+description = "Enables the close_spoke command without any pre-configured scope."
+commands.allow = ["close_spoke"]
+
+[[permission]]
+identifier = "deny-close-spoke"
+description = "Denies the close_spoke command without any pre-configured scope."
+commands.deny = ["close_spoke"]

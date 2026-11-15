@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-authority-import"
+description = "Enables the authority_import command without any pre-configured scope."
+commands.allow = ["authority_import"]
+
+[[permission]]
+identifier = "deny-authority-import"
+description = "Denies the authority_import command without any pre-configured scope."
+commands.deny = ["authority_import"]

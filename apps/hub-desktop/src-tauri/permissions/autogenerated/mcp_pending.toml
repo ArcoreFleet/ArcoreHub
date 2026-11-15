@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-mcp-pending"
+description = "Enables the mcp_pending command without any pre-configured scope."
+commands.allow = ["mcp_pending"]
+
+[[permission]]
+identifier = "deny-mcp-pending"
+description = "Denies the mcp_pending command without any pre-configured scope."
+commands.deny = ["mcp_pending"]

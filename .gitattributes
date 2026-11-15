@@ -1,0 +1,4 @@
+tools/*.sh text eol=lf
+.public/*.txt text eol=lf
+.public/*.tsv text eol=lf
+.public/append/** text eol=lf

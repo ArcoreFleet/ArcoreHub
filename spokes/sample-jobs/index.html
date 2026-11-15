@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sample Jobs</title>
+    <script src="/__arcore/sdk.js"></script>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <label class="theme-picker">Appearance <select id="app-theme" aria-label="App theme"><option value="hub">Follow Hub</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+      <h1>Sample Jobs</h1>
+      <p>Jobs run in the ArcoreHub runtime. Close the Hub while one is running; it keeps going, and reopening the Hub reconnects to it.</p>
+      <form id="submit" autocomplete="off">
+        <label for="to">Count to</label>
+        <input id="to" type="number" min="1" max="10000" value="30" required />
+        <label for="step">Seconds per step</label>
+        <input id="step" type="number" min="0.05" max="5" step="0.05" value="1" required />
+        <div class="actions"><button type="submit">Start job</button></div>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="jobs" aria-label="Jobs"></ul>
+
+      <h2>Isolation check</h2>
+      <p>This app did not request storage. The button below asks the runtime for storage anyway; the request should be denied.</p>
+      <button type="button" id="probe">Try to read storage</button>
+      <p id="result" role="status" aria-live="polite"></p>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

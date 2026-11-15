@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-spoke-call"
+description = "Enables the spoke_call command without any pre-configured scope."
+commands.allow = ["spoke_call"]
+
+[[permission]]
+identifier = "deny-spoke-call"
+description = "Denies the spoke_call command without any pre-configured scope."
+commands.deny = ["spoke_call"]

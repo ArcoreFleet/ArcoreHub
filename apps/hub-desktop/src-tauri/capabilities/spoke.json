@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "spoke",
+  "description": "Spoke windows: may call only spoke_call, whose identity is derived natively from the window label (SEC-01, SEC-02).",
+  "windows": ["spoke-*"],
+  "permissions": ["allow-spoke-call"]
+}

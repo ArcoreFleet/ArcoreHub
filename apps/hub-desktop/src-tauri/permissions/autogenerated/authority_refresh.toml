@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-authority-refresh"
+description = "Enables the authority_refresh command without any pre-configured scope."
+commands.allow = ["authority_refresh"]
+
+[[permission]]
+identifier = "deny-authority-refresh"
+description = "Denies the authority_refresh command without any pre-configured scope."
+commands.deny = ["authority_refresh"]
