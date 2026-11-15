@@ -51,10 +51,17 @@ impl Themes {
         }
     }
     pub fn snapshot(&self, id: &str) -> Value {
-        self.prefs.lock().unwrap().snapshot(id)
+        // Preferences stay readable even if a writer panicked while holding the lock.
+        self.prefs
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .snapshot(id)
     }
     pub fn native(&self, id: &str) -> tauri::Theme {
-        let p = self.prefs.lock().unwrap();
+        let p = self
+            .prefs
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
         p.apps.get(id).copied().unwrap_or(p.master).native()
     }
     fn change(&self, id: Option<&str>, choice: &str) -> Result<Value, String> {
@@ -76,15 +83,18 @@ impl Themes {
                 p.apps.remove(id);
             }
         } else {
-            p.master = theme.unwrap();
+            p.master = theme.ok_or("Choose light or dark for the Hub")?;
         }
         let path = self
             .path
             .as_ref()
             .ok_or("Theme settings folder unavailable")?;
-        std::fs::create_dir_all(path.parent().unwrap()).map_err(|e| e.to_string())?;
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| e.to_string())?;
+        }
         let temp = path.with_extension("tmp");
-        std::fs::write(&temp, serde_json::to_vec(&p).unwrap()).map_err(|e| e.to_string())?;
+        let encoded = serde_json::to_vec(&p).map_err(|e| e.to_string())?;
+        std::fs::write(&temp, encoded).map_err(|e| e.to_string())?;
         std::fs::rename(temp, path).map_err(|e| e.to_string())?;
         let result = p.snapshot(id.unwrap_or(""));
         *guard = p;
@@ -129,6 +139,7 @@ pub fn initialization(state: Value) -> String {
     )
 }
 #[cfg(test)]
+#[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
     #[test]
